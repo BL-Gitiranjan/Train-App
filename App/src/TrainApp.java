@@ -1,31 +1,33 @@
 
 
-import java.util.ArrayList;
-import java.util.List;
 
-public class TrainApp {
+import java.util.HashSet;
 
-    public static void main(String[] args) {
-        System.out.println("=== Train Consist Management App ===");
-        List<String> trainConsist = new ArrayList<>();
-        // Add Passenger Bogies
-        trainConsist.add("Sleeper");
-        trainConsist.add("AC Chair");
-        trainConsist.add("First Class");
+import java.util.Set;
 
-        System.out.println("\nAfter Adding Bogies:");
-        System.out.println(trainConsist);
+public class TrainApp
 
-        trainConsist.remove("AC Chair");
+         {
 
-        System.out.println("\nAfter Removing AC Chair:");
-        System.out.println(trainConsist);
+            public static void main(String[] args) {
+                System.out.println("=== Train Consist Management App ===");
 
-        boolean isSleeperPresent = trainConsist.contains("Sleeper");
+                Set<String> bogieIds = new HashSet<>();
+                // Add Bogie IDs
+                bogieIds.add("BG101");
+                bogieIds.add("BG102");
+                bogieIds.add("BG103");
 
-        System.out.println("\nIs Sleeper Bogie Present? " + isSleeperPresent);
-        System.out.println("\nFinal Train Consist:");
-        System.out.println(trainConsist);
-    }
-}
+                bogieIds.add("BG101");
+                bogieIds.add("BG102");
+
+                System.out.println("\nUnique Bogie IDs:");
+
+                for (String bogieId : bogieIds) {
+                    System.out.println(bogieId);
+                }
+                System.out.println("\nTotal Unique Bogies: " + bogieIds.size());
+            }
+        }
+
 
